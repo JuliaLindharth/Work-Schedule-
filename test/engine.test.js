@@ -40,31 +40,31 @@ test('parses names, emails, days and the need column', () => {
 
 test('the number of people is read from the header, so more or fewer students work', () => {
   const rows = [
-    ['Dato', 'Ugedag', 'Anna', 'Bo', 'Antal Ja', 'Antal Nej'],
+    ['Dato', 'Ugedag', 'Member A', 'Member B', 'Antal Ja', 'Antal Nej'],
     ['01-02-2027', 'Mandag', 'Ja', 'Ja', 2, 0],
     ['02-02-2027', 'Tirsdag', 'Ja', 'Nej', 1, 1],
   ];
   const p = E.parseAvailability(rows, null);
-  assert.deepEqual(p.people.map((x) => x.name), ['Anna', 'Bo']);
+  assert.deepEqual(p.people.map((x) => x.name), ['Member A', 'Member B']);
   assert.equal(p.hasNeedColumn, false);
   assert.equal(p.days[0].need, 2); // default when there is no column
 });
 
 test('accepts ja/Ja/JA, Excel serial dates and Date objects', () => {
   const rows = [
-    ['Dato', 'Anna', 'Bo'],
+    ['Dato', 'Member A', 'Member B'],
     [46388, 'ja', 'JA'],               // 2027-01-01 as Excel serial
     [new Date(2027, 0, 2), 'Ja', 'Nej'],
     ['3-1-2027', 'Nej', 'Ja'],
   ];
   const p = E.parseAvailability(rows, null);
   assert.deepEqual(p.days.map((d) => d.date), ['2027-01-01', '2027-01-02', '2027-01-03']);
-  assert.deepEqual(p.days[0].available, ['Anna', 'Bo']);
+  assert.deepEqual(p.days[0].available, ['Member A', 'Member B']);
 });
 
 test('warns about a missing email and an invalid need value', () => {
-  const rows = [['Dato', 'Anna', 'Bo', 'Antal på vagt'], ['01-02-2027', 'Ja', 'Ja', 'x']];
-  const p = E.parseAvailability(rows, [['Navn', 'Email'], ['Anna', 'anna@gmail.com']]);
+  const rows = [['Dato', 'Member A', 'Member B', 'Antal på vagt'], ['01-02-2027', 'Ja', 'Ja', 'x']];
+  const p = E.parseAvailability(rows, [['Navn', 'Email'], ['Member A', 'member-a@example.test']]);
   assert.equal(p.warnings.length, 2);
 });
 
@@ -133,7 +133,8 @@ test('toIcs: one event per staffed day, Copenhagen time, stable UIDs, attendees,
 });
 
 test('toIcs: names with special characters are escaped', () => {
-  const plan = [{ date: '2027-02-01', people: ['Ann, Bo; Cy'], need: 1, available: ['Ann, Bo; Cy'] }];
-  const ics = E.toIcs(plan, [{ name: 'Ann, Bo; Cy', email: '' }]);
-  assert.ok(ics.text.includes('SUMMARY:Ann' + String.fromCharCode(92) + ', Bo' + String.fromCharCode(92) + '; Cy'));
+  const name = 'Member, One; Test';
+  const plan = [{ date: '2027-02-01', people: [name], need: 1, available: [name] }];
+  const ics = E.toIcs(plan, [{ name, email: '' }]);
+  assert.ok(ics.text.includes('SUMMARY:Member' + String.fromCharCode(92) + ', One' + String.fromCharCode(92) + '; Test'));
 });
