@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const E = require('../site/engine.js');
 
+// Use generated placeholders and edge cases instead of a real workbook or personal data.
 const names = Array.from({ length: 8 }, (_, i) => `Person ${i + 1}`);
 const availabilityRows = [
   ['Dato', 'Ugedag', ...names, 'Antal Ja', 'Antal Nej', 'Antal på vagt'],

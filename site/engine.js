@@ -13,6 +13,7 @@
   function pad(n) { return String(n).padStart(2, '0'); }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 
+  // Accept spreadsheet dates as Date objects, Excel serials, or common date strings.
   function parseDate(v) {
     if (v instanceof Date && !isNaN(v)) { const t = new Date(v.getTime() + 12 * 3600 * 1000); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
     if (typeof v === 'number' && v > 20000 && v < 80000) { // Excel serial date
@@ -142,6 +143,7 @@
         let best = null, bestScore = Infinity;
         cands.forEach((n) => {
           if (chosen.indexOf(n) >= 0) return;
+          // Prefer fewer total shifts, then relative availability; avoid consecutive days on ties.
           let score = count[n] * 1000 + load(n) * 100;
           if (workedOn(n, i - 1)) score += 30;
           if (workedOn(n, i + 1)) score += 30;
@@ -206,6 +208,7 @@
   // ---------- calendar export ----------
   const icsEsc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   function fold(line) {
+    // Break long content lines so calendar clients can parse them reliably.
     const out = []; let s = line;
     while (s.length > 73) { out.push(s.slice(0, 73)); s = ' ' + s.slice(73); }
     out.push(s); return out.join('\r\n');

@@ -1,8 +1,10 @@
 'use strict';
+// Browser controller for workbook loading, schedule editing, and exports.
 (function(){
   const E = window.VagtEngine;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Keep the loaded workbook, parsed data, and editable schedule together.
   const S = { wb: null, rows: null, mailRows: null, parsed: null, plan: null, seed: 1 };
 
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
@@ -32,10 +34,12 @@
   async function loadFile(file){
     try{
       if(!/\.xlsx$/i.test(file.name)) throw new Error('Vælg en .xlsx-fil. I Google Sheets: Filer → Download → Microsoft Excel (.xlsx).');
+      // Avoid worker restrictions when the app is opened directly from disk.
       S.wb = await readXlsxFile(file, { worker: false });
       const names = S.wb.map(s=>s.sheet);
       if(!names.length) throw new Error('Filen har ingen faner.');
       const mail = names.find(n=>/mail/i.test(n)) || '';
+      // Prefer the sheet containing the Dato header, otherwise use the first non-email sheet.
       const avail = names.find(n=>n!==mail && sheetRows(n).some(r=>r.some(c=>String(c==null?'':c).trim().toLowerCase()==='dato'))) || names[0];
       fillSelect($('tabAvail'), names, avail);
       fillSelect($('tabMail'), ['(ingen)'].concat(names), mail || '(ingen)');
@@ -89,6 +93,7 @@
   }
 
   // ---------- edits ----------
+  // Delegate events because the editable rows are rebuilt after each change.
   $('rows').addEventListener('click', (e)=>{
     const b=e.target.closest('[data-rm]'); if(!b) return;
     const o=S.plan[+b.dataset.rm]; o.people=o.people.filter(n=>n!==b.dataset.n); render();

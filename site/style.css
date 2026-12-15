@@ -1,13 +1,12 @@
-/* Layout: one column workbench. Steps stack top to bottom (load, settings, result, export);
-   the result is a people summary on the left and an editable day table on the right on wide screens. */
+/* Design tokens shared by the page components. */
 :root{
   --bg:#f3f5f6; --surface:#ffffff; --surface-2:#eef2f4; --ink:#14212b; --muted:#566874; --line:#d9e0e5;
   --accent:#0d7a85; --accent-ink:#ffffff; --accent-soft:#d9eef0;
   --good:#1d7f48; --good-soft:#dcf1e4; --warn:#9a5b00; --warn-soft:#fbecd0; --bad:#b83232; --bad-soft:#f9dcdc;
   --weekend:#f0f3f5;
-  --font-display:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
+/* Use the system theme unless the page explicitly requests light colors. */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0e151a; --surface:#16202a; --surface-2:#1d2a35; --ink:#e6edf2; --muted:#92a3af; --line:#26353f;
@@ -22,24 +21,23 @@
   --good:#58c987; --good-soft:#15342356; --warn:#e8a64a; --warn-soft:#3a2a0f; --bad:#f08080; --bad-soft:#3d1c1c;
   --weekend:#1a252e; color-scheme:dark;
 }
+/* Base layout and typography. */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);
   padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--font);margin:0;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:30px;font-weight:700}
 h2{font-size:18px;font-weight:600}
 p{margin:0}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 header.top p{max-width:60ch}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
-  padding:3px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+/* Form controls and upload drop zone. */
 section.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .step-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.step-no{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.06em}
+.step-no{font-family:var(--font);font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.06em}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
 input,select,button{font:inherit;color:inherit}
@@ -53,6 +51,7 @@ button.primary:hover{filter:brightness(1.07)}
 .drop.over{border-color:var(--accent);background:var(--accent-soft)}
 .layout{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+/* Schedule summary, availability bars, and editable table. */
 .people{display:flex;flex-direction:column;gap:12px}
 .person{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
 .person .nm{font-weight:600}
@@ -84,6 +83,7 @@ td.n select{padding:4px 6px}
 .addsel{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:3px 8px;font-size:13px;color:var(--muted)}
 .none{color:var(--bad);font-weight:500;font-size:13px}
 .exports{display:flex;gap:10px;flex-wrap:wrap}
+/* Export instructions, transient feedback, and input errors. */
 details{background:var(--surface-2);border-radius:8px;padding:10px 14px}
 details summary{cursor:pointer;font-weight:600}
 details ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}

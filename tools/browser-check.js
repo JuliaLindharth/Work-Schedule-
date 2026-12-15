@@ -6,6 +6,7 @@ const { chromium } = require('playwright'); const path = require('path');
   const b = await chromium.launch(); const p = await b.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('file://' + path.join(__dirname, '..', 'site', 'index.html')); await p.waitForTimeout(300);
+  // Confirm the app starts empty, then loads and exports the supplied workbook.
   const rows = await p.locator('#rows tr').count();
   await p.setInputFiles('#file', path.resolve(file)); await p.waitForTimeout(400);
   const rows2 = await p.locator('#rows tr').count();
