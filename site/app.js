@@ -25,13 +25,16 @@ const SAMPLE = window.VAGT_SAMPLE;
     S.plan = res.assignments;
     render();
   }
-  function sheetRows(name){ return XLSX.utils.sheet_to_json(S.wb.Sheets[name], { header:1, defval:'', raw:true, cellDates:true }); }
-  function loadBuffer(buf){
+  // S.wb is the list of sheets from read-excel-file: [{ sheet: 'Navn', data: [[cell, ...], ...] }, ...]
+  function sheetRows(name){ const s=S.wb.find(x=>x.sheet===name); return s ? s.data : []; }
+  async function loadFile(file){
     try{
-      S.wb = XLSX.read(buf, { type:'array', cellDates:true });
-      const names = S.wb.SheetNames;
+      if(!/\.xlsx$/i.test(file.name)) throw new Error('Vælg en .xlsx-fil. I Google Sheets: Filer → Download → Microsoft Excel (.xlsx).');
+      S.wb = await readXlsxFile(file);
+      const names = S.wb.map(s=>s.sheet);
+      if(!names.length) throw new Error('Filen har ingen faner.');
       const mail = names.find(n=>/mail/i.test(n)) || '';
-      const avail = names.find(n=>n!==mail && sheetRows(n).some(r=>r.some(c=>String(c).trim().toLowerCase()==='dato'))) || names[0];
+      const avail = names.find(n=>n!==mail && sheetRows(n).some(r=>r.some(c=>String(c==null?'':c).trim().toLowerCase()==='dato'))) || names[0];
       fillSelect($('tabAvail'), names, avail);
       fillSelect($('tabMail'), ['(ingen)'].concat(names), mail || '(ingen)');
       $('tabs').hidden=false; S.sample=false; $('srcBadge').hidden=true;
@@ -103,12 +106,11 @@ const SAMPLE = window.VAGT_SAMPLE;
   $('regen').onclick=()=>{ S.seed++; generate(); toast('Ny fordeling lavet'); };
   $('useSample').onclick=loadSample;
   $('tabAvail').onchange=fromTabs; $('tabMail').onchange=fromTabs;
-  $('file').onchange=(e)=>{ const f=e.target.files[0]; if(f) readFile(f); };
-  function readFile(f){ const r=new FileReader(); r.onload=()=>loadBuffer(new Uint8Array(r.result)); r.readAsArrayBuffer(f); }
+  $('file').onchange=(e)=>{ const f=e.target.files[0]; if(f) loadFile(f); };
   const drop=$('drop');
   ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,(e)=>{e.preventDefault();drop.classList.add('over');}));
   ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,(e)=>{e.preventDefault();drop.classList.remove('over');}));
-  drop.addEventListener('drop',(e)=>{ const f=e.dataTransfer.files[0]; if(f) readFile(f); });
+  drop.addEventListener('drop',(e)=>{ const f=e.dataTransfer.files[0]; if(f) loadFile(f); });
 
   // ---------- export ----------
   const names = (o)=>o.people.join(' & ');

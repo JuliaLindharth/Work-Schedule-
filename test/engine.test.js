@@ -1,13 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const XLSX = require('xlsx');
+const readXlsx = require('read-excel-file/node').default;
 const E = require('../site/engine.js');
 
 const file = path.join(__dirname, '..', 'examples', 'Eksempel_tilgaengelighed_januar_2027.xlsx');
-const wb = XLSX.readFile(file);
-const sheet = (n) => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '' });
-const parsed = () => E.parseAvailability(sheet('Januar 2027'), sheet('Emails'));
+let sheets = {};
+test.before(async () => { (await readXlsx(file)).forEach((s) => (sheets[s.sheet] = s.data)); });
+const parsed = () => E.parseAvailability(sheets['Januar 2027'], sheets['Emails']);
 
 test('parses names, emails, days and the need column', () => {
   const p = parsed();
