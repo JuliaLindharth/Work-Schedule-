@@ -13,6 +13,9 @@ Siden kører helt i browseren. Arket bliver læst på brugerens egen computer og
 
 ## Sådan skal arket se ud
 
+**Strukturen på arket - eksempel:**
+Kig i exampleSheet og download filen, for at se eller kopiere strukturen. 
+
 **Fane med tilgængelighed** (fx "Januar 2027")
 
 | Dato | Ugedag | Person 1 | Person 2 | … | Antal Ja | Antal Nej | Antal på vagt |
@@ -26,9 +29,6 @@ Siden kører helt i browseren. Arket bliver læst på brugerens egen computer og
 - Datoer kan være tekst (`01-01-2027`) eller rigtige datoer i arket.
 
 **Fane med emails**: Navn i kolonne A og email i kolonne B, med eller uden overskrift. Navnene skal være stavet som i headeren.
-
-**Strukturen på arket - eksempel:**
-Kig i exampleSheet og download filen, for at se strukturen. 
 
 ## Regler for fordelingen
 
