@@ -9,6 +9,6 @@
     "start": "npx --yes serve site"
   },
   "devDependencies": {
-    "xlsx": "0.18.5"
+    "read-excel-file": "^9.3.28"
   }
 }

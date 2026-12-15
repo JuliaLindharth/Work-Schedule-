@@ -41,7 +41,7 @@ Logikken ligger i `site/engine.js` og har ingen afhængigheder, så den kan genb
 ## Kør lokalt
 
 ```sh
-npm install        # kun nødvendigt til tests
+npm install        # nødvendigt til tests og genopbygning af eksempeldata
 npm start          # åbner site/ på en lokal server
 npm test           # kører testene
 npm run sample     # genopbygger site/sample.js fra examples/
@@ -58,7 +58,7 @@ site/          selve websiden (det er den mappe, der udgives)
   app.js       brugerflade
   engine.js    læsning af ark, fordeling og kalenderfil
   sample.js    eksempeldata
-  vendor/      SheetJS (xlsx 0.18.5, Apache-2.0)
+  vendor/      read-excel-file (MIT)
 test/          tests af engine.js
 examples/      eksempelark
 tools/         scripts til eksempeldata
