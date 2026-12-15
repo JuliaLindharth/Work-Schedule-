@@ -6,8 +6,5 @@
   "scripts": {
     "test": "node --test",
     "start": "npx --yes serve site"
-  },
-  "devDependencies": {
-    "read-excel-file": "^9.3.28"
   }
 }

@@ -15,7 +15,7 @@ Siden kører helt i browseren. Arket bliver læst på brugerens egen computer og
 
 **Fane med tilgængelighed** (fx "Januar 2027")
 
-| Dato | Ugedag | Silas | Freya | … | Antal Ja | Antal Nej | Antal på vagt |
+| Dato | Ugedag | Person 1 | Person 2 | … | Antal Ja | Antal Nej | Antal på vagt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01-01-2027 | Fredag | Nej | Ja | … | | | 3 |
 
@@ -26,8 +26,6 @@ Siden kører helt i browseren. Arket bliver læst på brugerens egen computer og
 - Datoer kan være tekst (`01-01-2027`) eller rigtige datoer i arket.
 
 **Fane med emails**: Navn i kolonne A og email i kolonne B, med eller uden overskrift. Navnene skal være stavet som i headeren.
-
-Et eksempel ligger i `examples/Eksempel_tilgaengelighed_januar_2027.xlsx`.
 
 ## Regler for fordelingen
 
@@ -41,7 +39,6 @@ Logikken ligger i `site/engine.js` og har ingen afhængigheder, så den kan genb
 ## Kør lokalt
 
 ```sh
-npm install        # kun nødvendigt til tests
 npm start          # åbner site/ på en lokal server
 npm test           # kører testene
 ```
@@ -58,8 +55,7 @@ site/          selve websiden (det er den mappe, der udgives)
   engine.js    læsning af ark, fordeling og kalenderfil
   vendor/      read-excel-file (MIT)
 test/          tests af engine.js
-examples/      eksempelark
-tools/         scripts til eksempeldata
+tools/         browser smoke test
 .github/       automatisk test og udgivelse
 ```
 

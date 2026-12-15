@@ -1,19 +1,36 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const path = require('path');
-const readXlsx = require('read-excel-file/node').default;
 const E = require('../site/engine.js');
 
-const file = path.join(__dirname, '..', 'examples', 'Eksempel_tilgaengelighed_januar_2027.xlsx');
-let sheets = {};
-test.before(async () => { (await readXlsx(file)).forEach((s) => (sheets[s.sheet] = s.data)); });
-const parsed = () => E.parseAvailability(sheets['Januar 2027'], sheets['Emails']);
+const names = Array.from({ length: 8 }, (_, i) => `Person ${i + 1}`);
+const availabilityRows = [
+  ['Dato', 'Ugedag', ...names, 'Antal Ja', 'Antal Nej', 'Antal på vagt'],
+  ...Array.from({ length: 31 }, (_, i) => {
+    const day = i + 1;
+    const available = day === 13 ? [] : day === 20 ? ['Person 6'] : names;
+    const date = new Date(Date.UTC(2027, 0, day));
+    const weekdays = ['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag'];
+    return [
+      `${String(day).padStart(2, '0')}-01-2027`,
+      weekdays[date.getUTCDay()],
+      ...names.map((name) => available.includes(name) ? 'Ja' : 'Nej'),
+      available.length,
+      names.length - available.length,
+      day === 1 ? 3 : 2,
+    ];
+  }),
+];
+const emailRows = [
+  ['Navn', 'Email'],
+  ...names.map((_, i) => [`Person ${i + 1}`, `person${i + 1}@example.test`]),
+];
+const parsed = () => E.parseAvailability(availabilityRows, emailRows);
 
 test('parses names, emails, days and the need column', () => {
   const p = parsed();
   assert.equal(p.people.length, 8);
-  assert.equal(p.people[0].name, 'Silas');
-  assert.equal(p.people[0].email, 'silas.test@gmail.com');
+  assert.equal(p.people[0].name, 'Person 1');
+  assert.equal(p.people[0].email, 'person1@example.test');
   assert.equal(p.days.length, 31);
   assert.equal(p.hasNeedColumn, true);
   assert.equal(p.days[0].need, 3); // 1 Jan is marked 3 in the example
@@ -109,7 +126,7 @@ test('toIcs: one event per staffed day, Copenhagen time, stable UIDs, attendees,
   assert.match(ics.text, /DTSTART;TZID=Europe\/Copenhagen:20270105T140000/);
   assert.match(ics.text, /DTEND;TZID=Europe\/Copenhagen:20270105T210000/);
   assert.match(ics.text, /UID:vagt-2027-01-05@vagtplan/);
-  assert.match(ics.text, /ATTENDEE;CN=[A-Za-z]+;ROLE=REQ-PARTICIPANT:mailto:[a-z.]+@gmail.com/);
+  assert.match(ics.text, /ATTENDEE;CN=Person [1-8];ROLE=REQ-PARTICIPANT:mailto:person[1-8]@example\.test/);
   assert.ok(!ics.text.includes('20270113T'), 'the empty day must not become an event');
   for (const line of ics.text.split('\r\n')) assert.ok(line.length <= 75, 'line too long: ' + line);
   assert.equal(E.toIcs(r.assignments, p.people, { now: new Date('2026-12-15T10:00:00Z') }).text.split('\n').length, ics.text.split('\n').length);
