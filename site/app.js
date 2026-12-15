@@ -1,10 +1,9 @@
 'use strict';
-const SAMPLE = window.VAGT_SAMPLE;
 (function(){
   const E = window.VagtEngine;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const S = { wb: null, rows: null, mailRows: null, parsed: null, plan: null, seed: 1, sample: true };
+  const S = { wb: null, rows: null, mailRows: null, parsed: null, plan: null, seed: 1 };
 
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
   function showErr(m){ const e=$('loadErr'); e.hidden=!m; e.textContent=m||''; }
@@ -18,6 +17,9 @@ const SAMPLE = window.VAGT_SAMPLE;
       S.parsed = E.parseAvailability(rows, mailRows);
       if(!keepSeed) S.seed=1;
       generate();
+      $('settings').hidden=false;
+      $('result').hidden=false;
+      $('exports').hidden=false;
     }catch(e){ showErr(e.message); }
   }
   function generate(){
@@ -30,14 +32,14 @@ const SAMPLE = window.VAGT_SAMPLE;
   async function loadFile(file){
     try{
       if(!/\.xlsx$/i.test(file.name)) throw new Error('Vælg en .xlsx-fil. I Google Sheets: Filer → Download → Microsoft Excel (.xlsx).');
-      S.wb = await readXlsxFile(file);
+      S.wb = await readXlsxFile(file, { worker: false });
       const names = S.wb.map(s=>s.sheet);
       if(!names.length) throw new Error('Filen har ingen faner.');
       const mail = names.find(n=>/mail/i.test(n)) || '';
       const avail = names.find(n=>n!==mail && sheetRows(n).some(r=>r.some(c=>String(c==null?'':c).trim().toLowerCase()==='dato'))) || names[0];
       fillSelect($('tabAvail'), names, avail);
       fillSelect($('tabMail'), ['(ingen)'].concat(names), mail || '(ingen)');
-      $('tabs').hidden=false; S.sample=false; $('srcBadge').hidden=true;
+      $('tabs').hidden=false;
       fromTabs();
     }catch(e){ showErr('Kunne ikke læse filen: '+e.message); }
   }
@@ -46,11 +48,6 @@ const SAMPLE = window.VAGT_SAMPLE;
     const a=$('tabAvail').value, m=$('tabMail').value;
     build(sheetRows(a), m==='(ingen)'?null:sheetRows(m));
   }
-  function loadSample(){
-    S.sample=true; S.wb=null; $('tabs').hidden=true; $('srcBadge').hidden=false;
-    build(SAMPLE.rows.map(r=>r.slice()), SAMPLE.mail);
-  }
-
   // ---------- render ----------
   function render(){
     const sum = E.recompute(S.parsed, S.plan);
@@ -104,7 +101,6 @@ const SAMPLE = window.VAGT_SAMPLE;
     }
   });
   $('regen').onclick=()=>{ S.seed++; generate(); toast('Ny fordeling lavet'); };
-  $('useSample').onclick=loadSample;
   $('tabAvail').onchange=fromTabs; $('tabMail').onchange=fromTabs;
   $('file').onchange=(e)=>{ const f=e.target.files[0]; if(f) loadFile(f); };
   const drop=$('drop');
@@ -136,5 +132,4 @@ const SAMPLE = window.VAGT_SAMPLE;
   };
 
   window.__vagt = { S }; // used by the browser test
-  loadSample();
 })();

@@ -14,7 +14,6 @@
       <h1>Vagtplan</h1>
       <p class="muted">Læs tilgængelighed fra jeres ark, få en fair fordeling af vagter, ret den til og hent en kalenderfil.</p>
     </div>
-    <span class="badge" id="srcBadge">Eksempeldata</span>
   </header>
 
   <section class="card">
@@ -22,7 +21,6 @@
     <div class="drop" id="drop">
       <input type="file" id="file" accept=".xlsx,.xls,.csv">
       <span class="muted small">Træk en fil herind, eller vælg den. I Google Sheets: Filer &rarr; Download &rarr; Microsoft Excel (.xlsx).</span>
-      <button id="useSample" type="button">Brug eksempeldata</button>
     </div>
     <div class="row" id="tabs" hidden>
       <label class="f" for="tabAvail">Fane med tilgængelighed<select id="tabAvail"></select></label>
@@ -31,7 +29,7 @@
     <div id="loadErr" class="err" hidden></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="settings" hidden>
     <div class="step-head"><span class="step-no">TRIN 2</span><h2>Indstillinger</h2></div>
     <div class="row">
       <label class="f" for="tStart">Vagt starter<input type="time" id="tStart" value="14:00"></label>
@@ -41,7 +39,7 @@
     <p class="muted small">Antal på vagt læses fra kolonnen "Antal på vagt" i arket (2 hvis den er tom). En ny fordeling overskriver dine manuelle rettelser.</p>
   </section>
 
-  <section class="card" id="result">
+  <section class="card" id="result" hidden>
     <div class="step-head"><span class="step-no">TRIN 3</span><h2>Plan</h2><span class="muted small" id="rangeLbl"></span></div>
     <ul class="issues" id="issues"></ul>
     <div class="layout">
@@ -53,7 +51,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="exports" hidden>
     <div class="step-head"><span class="step-no">TRIN 4</span><h2>Hent planen</h2></div>
     <div class="exports">
       <button class="primary" id="dlIcs" type="button">Hent kalenderfil (.ics)</button>
@@ -77,7 +75,6 @@
 <footer class="wrap muted small" style="margin-top:8px">Filen læses kun i din browser og bliver ikke sendt nogen steder.</footer>
 <script src="vendor/read-excel-file.min.js"></script>
 <script src="engine.js"></script>
-<script src="sample.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

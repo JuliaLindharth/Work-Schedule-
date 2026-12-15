@@ -10,5 +10,5 @@ const { chromium } = require('playwright'); const path = require('path');
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#dlIcs')]);
   console.log({ rows, rows2, download: dl.suggestedFilename(), errors: errs });
   await b.close();
-  if (errs.length || rows !== 31 || rows2 !== 31) process.exit(1);
+  if (errs.length || rows !== 0 || rows2 !== 31) process.exit(1);
 })();

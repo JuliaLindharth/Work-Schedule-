@@ -5,7 +5,6 @@
   "description": "Fair shift scheduling from a Google Sheets availability sheet, exported as a calendar file.",
   "scripts": {
     "test": "node --test",
-    "sample": "node tools/make-sample.js",
     "start": "npx --yes serve site"
   },
   "devDependencies": {
