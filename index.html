@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vagtplan</title>
+<meta name="description" content="Lav en fair vagtplan ud fra et tilgængelighedsark og hent den som kalenderfil til Google Kalender.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Vagtplan</h1>
+      <p class="muted">Læs tilgængelighed fra jeres ark, få en fair fordeling af vagter, ret den til og hent en kalenderfil.</p>
+    </div>
+    <span class="badge" id="srcBadge">Eksempeldata</span>
+  </header>
+
+  <section class="card">
+    <div class="step-head"><span class="step-no">TRIN 1</span><h2>Hent tilgængelighed</h2></div>
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept=".xlsx,.xls,.csv">
+      <span class="muted small">Træk en fil herind, eller vælg den. I Google Sheets: Filer &rarr; Download &rarr; Microsoft Excel (.xlsx).</span>
+      <button id="useSample" type="button">Brug eksempeldata</button>
+    </div>
+    <div class="row" id="tabs" hidden>
+      <label class="f" for="tabAvail">Fane med tilgængelighed<select id="tabAvail"></select></label>
+      <label class="f" for="tabMail">Fane med emails<select id="tabMail"></select></label>
+    </div>
+    <div id="loadErr" class="err" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="step-head"><span class="step-no">TRIN 2</span><h2>Indstillinger</h2></div>
+    <div class="row">
+      <label class="f" for="tStart">Vagt starter<input type="time" id="tStart" value="14:00"></label>
+      <label class="f" for="tEnd">Vagt slutter<input type="time" id="tEnd" value="21:00"></label>
+      <button class="primary" id="regen" type="button">Lav ny fordeling</button>
+    </div>
+    <p class="muted small">Antal på vagt læses fra kolonnen "Antal på vagt" i arket (2 hvis den er tom). En ny fordeling overskriver dine manuelle rettelser.</p>
+  </section>
+
+  <section class="card" id="result">
+    <div class="step-head"><span class="step-no">TRIN 3</span><h2>Plan</h2><span class="muted small" id="rangeLbl"></span></div>
+    <ul class="issues" id="issues"></ul>
+    <div class="layout">
+      <div class="people" id="people"></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Dato</th><th>Antal</th><th>På vagt</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step-head"><span class="step-no">TRIN 4</span><h2>Hent planen</h2></div>
+    <div class="exports">
+      <button class="primary" id="dlIcs" type="button">Hent kalenderfil (.ics)</button>
+      <button id="dlCsv" type="button">Hent som regneark (.csv)</button>
+      <button id="cpText" type="button">Kopiér som tekst</button>
+    </div>
+    <details>
+      <summary>Sådan tester du i din egen Google Kalender</summary>
+      <ol>
+        <li>Opret en ny kalender i Google Kalender, fx "Vagt TEST" (Andre kalendere &rarr; + &rarr; Opret ny kalender).</li>
+        <li>Åbn Indstillinger &rarr; Importér og eksportér &rarr; Importér.</li>
+        <li>Vælg .ics-filen og vælg "Vagt TEST" som kalender.</li>
+        <li>Slet kalenderen bagefter, hvis du vil rydde op. Importerer du filen igen, opdateres de samme vagter i stedet for at blive til dubletter.</li>
+      </ol>
+      <p class="muted small" style="margin-top:10px">Filen indeholder deltagernes emails, men Google sender ingen invitationer ved import. Invitationer kommer i et senere trin, når appen får adgang til Google Kalender.</p>
+    </details>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="wrap muted small" style="margin-top:8px">Filen læses kun i din browser og bliver ikke sendt nogen steder.</footer>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="engine.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
