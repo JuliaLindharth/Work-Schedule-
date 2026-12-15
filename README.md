@@ -27,6 +27,9 @@ Siden kører helt i browseren. Arket bliver læst på brugerens egen computer og
 
 **Fane med emails**: Navn i kolonne A og email i kolonne B, med eller uden overskrift. Navnene skal være stavet som i headeren.
 
+**Strukturen på arket - eksempel:**
+Kig i exampleSheet og download filen, for at se strukturen. 
+
 ## Regler for fordelingen
 
 - Vælg så mange som ønsket, men kun blandt dem der har svaret Ja.
