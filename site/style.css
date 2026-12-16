@@ -91,3 +91,13 @@ details ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;
 .toast.on{opacity:1}
 .err{background:var(--bad-soft);color:var(--bad);padding:10px 12px;border-radius:8px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Sne: ligger over alt, men man kan klikke igennem den */
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999}
+.snow i{position:absolute;top:-20px;color:#ffffff;
+  text-shadow:0 0 3px rgba(80,110,140,.6);           /* lille skygge, så hvid sne kan ses på lys baggrund */
+  animation:fald linear infinite}
+@keyframes fald{to{transform:translate(var(--drift),105vh)}}
+
+/* Julefarver, når "jul"-mærket er sat */
+:root.jul{--accent:#b3262e;--accent-soft:#f6dcdc}
