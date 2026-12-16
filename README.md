@@ -46,25 +46,22 @@ npm start          # åbner site/ på en lokal server
 npm test           # kører testene
 ```
 
-Du kan også dobbeltklikke på `site/index.html`.
-
 ## Mappestruktur
 
 ```
-site/          selve websiden (det er den mappe, der udgives)
+site/          selve websiden 
   index.html   side
   style.css    udseende
   app.js       brugerflade
   engine.js    læsning af ark, fordeling og kalenderfil
   vendor/      read-excel-file (MIT)
 test/          tests af engine.js
-tools/         browser smoke test
 .github/       automatisk test og udgivelse
 ```
 
 ## Udgivelse
 
-Hver gang `main` opdateres, kører testene og `site/` udgives på GitHub Pages. Slå det til én gang under **Settings → Pages → Source: GitHub Actions**.
+Hver gang `main` opdateres, kører testene og `site/` udgives på GitHub Pages.
 
 ## Det næste
 

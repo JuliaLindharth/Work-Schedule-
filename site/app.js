@@ -135,6 +135,4 @@
       try{document.execCommand('copy');toast('Kopieret');}catch(e){toast('Kunne ikke kopiere');} ta.remove();
     });
   };
-
-  window.__vagt = { S }; // used by the browser test
 })();
