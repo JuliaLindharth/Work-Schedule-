@@ -54,6 +54,7 @@ site/          selve websiden
   style.css    udseende
   app.js       brugerflade
   engine.js    læsning af ark, fordeling og kalenderfil
+  theme.js     skifter tema efter årstiden og tilføjer sæsonudsmykning
   vendor/      read-excel-file (MIT)
 test/          tests af engine.js
 .github/       automatisk test og udgivelse
